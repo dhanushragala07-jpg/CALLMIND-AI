@@ -31,7 +31,8 @@ def validate_twilio(request, form):
 def twiml(prompt):
     voice = VoiceResponse()
     voice.say(prompt, voice="alice")
-    gather = Gather(input="speech", action="/voice/process", method="POST", speech_timeout="auto", timeout=5)
+    action_url = (settings.public_base_url + "/voice/process") if settings.public_base_url else "/voice/process"
+    gather = Gather(input="speech", action=action_url, method="POST", speech_timeout="auto", timeout=5)
     gather.say("Please tell me a little more.", voice="alice")
     voice.append(gather)
     voice.say("I did not hear a response. Goodbye.")
