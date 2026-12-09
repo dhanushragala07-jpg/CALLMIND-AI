@@ -2,9 +2,21 @@
 
 **Listen. Understand. Collect. Act.**
 
-CALLMIND is an AI customer-intake assistant. This repository now contains an MVP backend for text conversations, basic requirement extraction, SQLite lead storage and a starter Twilio voice webhook.
+CALLMIND is evolving into a configurable, multi-business AI receptionist platform. Business administrators will be able to select a predefined business category or create a custom configuration, then tailor the receptionist's questions, services, required information and workflow.
 
-## Quick start
+> **Current development status:** The repository contains an early FastAPI MVP for text conversations, basic requirement extraction, SQLite lead storage and a starter Twilio voice webhook. The local development prototype now also runs Qwen 2.5 3B through Ollama. The local Ollama prototype and the existing repository backend have not yet been merged into one implementation.
+
+## Product architecture
+
+See [Product Architecture v1](docs/PRODUCT_ARCHITECTURE.md) for:
+- Predefined categories plus administrator-defined custom businesses.
+- Shared AI engine with per-business configuration.
+- Tenant isolation for business data.
+- Structured customer intake and server-side validation.
+- Backend-controlled tools and honest action confirmation.
+- Planned MySQL, admin dashboard, voice and telephony phases.
+
+## Current MVP quick start
 
 Python 3.10+ is required.
 
@@ -39,7 +51,7 @@ See [Twilio setup](docs/TWILIO_SETUP.md). Configure the Twilio incoming-call web
 
 Run `pytest`.
 
-## API
+## Existing MVP API
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -50,7 +62,7 @@ Run `pytest`.
 | POST | `/voice/incoming` | Twilio incoming-call webhook |
 | POST | `/voice/process` | Process recognized caller speech |
 
-## Project structure
+## Existing project structure
 
 - `backend/main.py` — FastAPI routes and Twilio webhooks
 - `backend/agent.py` — conversation logic and field extraction
@@ -64,11 +76,14 @@ Run `pytest`.
 - [x] API backend, text conversation, basic extraction and SQLite leads
 - [x] Twilio voice webhook foundation
 - [x] Documentation and starter tests
-- [ ] Authentication and role-based access
+- [ ] Local Ollama provider integrated into the FastAPI backend
+- [ ] Structured, administrator-configurable intake workflows
+- [ ] MySQL persistence and tenant isolation
+- [ ] Authentication, business membership and role-based access
 - [ ] Admin dashboard and human handoff
 - [ ] Streaming speech-to-text and text-to-speech
 - [ ] Outbound calling and production deployment
 
 ## Privacy and security
 
-Do not commit API keys, Twilio credentials or customer data. Before using CALLMIND with real callers, disclose AI use, obtain appropriate consent, secure lead endpoints, define retention/deletion procedures and comply with applicable privacy and telecom laws. Lead endpoints are unauthenticated in this development MVP.
+Do not commit API keys, Twilio credentials, `.env` files or customer data. Before using CALLMIND with real callers, disclose AI use, obtain appropriate consent, secure lead endpoints, define retention/deletion procedures and comply with applicable privacy and telecom laws. Lead endpoints in the current development MVP are unauthenticated and must not be exposed as a production service.
